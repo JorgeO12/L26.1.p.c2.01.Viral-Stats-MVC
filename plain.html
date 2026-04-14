@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viral-Stats - HTML Plano</title>
+</head>
+
+<body>
+
+  <section id="body">
+    <h2>Viral-Stats 📲 (Gestión de Impacto)</h2>
+    <button id="empresa_btAgregar">Nueva publicación</button>
+    <hr>
+    <div>
+      Total puntos de impacto: <span id="empresa_lblTotalPuntos">0</span>
+    </div>
+    <div>
+      Contenido más viral: <span id="empresa_lblTipoGanador">---</span>
+    </div>
+  </section>
+
+  <section id="publicacion" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 350px;">
+    <h5 id="publicacion">Procesar Publicación</h5>
+    <div>
+      <label>Título:
+        <input type="text" id="publicacion_inTitulo" placeholder="Título del post">
+      </label>
+    </div>
+    <div>
+      <label>Vistas:
+        <input type="number" id="publicacion_inVistas" placeholder="Ej: 1500">
+      </label>
+    </div>
+    <div>
+      <label>Tipo:
+        <select id="publicacion_selTipo">
+          <option value="Video">Video</option>
+          <option value="Imagen">Imagen</option>
+        </select>
+      </label>
+    </div>
+    <div>
+      <label>Segundos/Compartidos:
+        <input type="number" id="publicacion_inExtra" placeholder="Seg o Cantidad">
+      </label>
+    </div>
+    <br>
+    <button id="publicacion_btCancelar">Cancelar</button>
+    <button id="publicacion_btAceptar">Aceptar</button>
+  </section>
+
+  <script type="module">
+    // Importamos los controladores (Asegúrate de que la ruta sea /dist/ o /src/ según tu proyecto)
+    import Cl_cEmpresa from "./dist/controllers/Cl_cEmpresa.js";
+    import Cl_cPublicacion from "./dist/controllers/Cl_cPublicacion.js";
+
+    // Importamos las vistas
+    import Cl_vEmpresaPlain from "./dist/views/Cl_vEmpresaPlain.js";
+    import Cl_vPublicacionPlain from "./dist/views/Cl_vPublicacionPlain.js";
+
+    // 1. Instanciamos las vistas (Los obreros)
+    const vistaEmpresa = new Cl_vEmpresaPlain();
+    const vistaPublicacion = new Cl_vPublicacionPlain();
+
+    // 2. Inyectamos las vistas en los controladores (La conexión lógica)
+    const controladorPublicacion = new Cl_cPublicacion(vistaPublicacion);
+    new Cl_cEmpresa(vistaEmpresa, controladorPublicacion);
+  </script>
+</body>
+
+</html>
